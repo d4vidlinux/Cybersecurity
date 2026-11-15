@@ -11,7 +11,7 @@
 #include <pthread.h>
 
 
-static char *help = "Usage: ./main <IP> [options]\n\nBasic options:\n-h\thelp screen\n-p\tspecifies a port to scan\n-s\tconfigure a start port. (Default: 0)\n-l\tconfigue a limit port. (Default: 65535)\n";
+static char *help = "Usage: ./main <IP> [options]\n\nBasic options:\n-h\thelp screen\n-p\tspecifies a port to scan\n-s\tconfigure a start port. (Default: 0)\n-l\tconfigue a limit port. (Default: 65535)\n-t\tSet the number of concurrent threads. (Default: 10)\n";
 
 char *target_ip;
 int port = 0;
