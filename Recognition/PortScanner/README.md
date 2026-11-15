@@ -4,18 +4,44 @@ This is a Port Scanner developed in C to assist in identifying active and potent
 
 Inspired by the `nmap` tool.
 
-It supports 5 command-line arguments: HELP (help screen), IP (required), PORT (optional), START (optional), and LIMIT (optional).
 
-
-### HELP
+### HELP 
 
 Displays only the help screen, providing instructions on how to properly use the `Port Scanner` tool.
 
-### IP
+```bash
+Usage: ./main <IP> [options]
+
+Basic options:
+-h      help screen
+-p      specifies a port to scan
+-s      configure a start port. (Default: 0)
+-l      configue a limit port. (Default: 65535)
+-t      Set the number of concurrent threads. (Default: 10)
+``` 
+
+### IP (Required)
 
 The IP address is mandatory for the scanner. It specifies the target to be scanned.
 
 When only this argument is provided, the `Port Scanner` performs a full scan across ports 0 to 65535, displaying open ports, their associated services, and protocols.
+
+
+### Advanced Options
+
+```bash
+    ## Threads | Default: 10
+    ./main 127.0.0.1 -t 30
+    
+    ## Limit Port | Default : 65535
+    ./main 127.0.0.1 -l 20000
+
+    ## Start Port
+    ./main 127.0.0.1 -s 1000
+
+    ## Specified Port
+    ./main 127.0.0.1 -p 631
+``` 
 
 ### PORT
 
@@ -27,7 +53,7 @@ The script uses an `if` statement to check the return value. If the connection a
 
 Using this option prevents the other scanning options from taking effect. For example:
 
-`./main 127.0.0.1 -p 80 -s 20 -l 100`
+⚠️ `./main 127.0.0.1 -p 80 -s 20 -l 100`
 
 This will only display the result for port 80.
 
@@ -43,87 +69,43 @@ Specifies the upper limit of the scan, changing the `limit` variable to the prov
 
 Default: 65535
 
-## Examples
+### Threads
 
-### Default scan
+Specifies the number of workers operating in parallel, which increases execution speed.
 
-`./main 127.0.0.1`
+Warning:
+Using too many threads may overload your machine, lead to false positives, and result in being blocked by firewalls.
 
-Output:
-
-```bash
-Port Opened: 631        Service: ipp - Protocol: tcp
-Port Opened: 1716       Service: xmsg - Protocol: tcp
-```
-
-### Specified port
-
-**Closed:**
-
-`./main 127.0.0.1 -p 630`
-
-Output:
-
-```bash
-Port Closed: 630
-```
-
-**Open:**
-
-`./main 127.0.0.1 -p 631`
-
-Output:
-
-```bash
-Port Opened: 631        Service: ipp - Protocol: tcp
-```
-
-### Start port
-
-`./main 127.0.0.1 -s 632`
-
-Output:
-
-```bash
-Port Opened: 1716        Service: xmsg - Protocol: tcp
-```
-
-### Port limit
-
-`./main 127.0.0.1 -l 1000`
-
-Output:
-
-```bash
-Port Opened: 631        Service: ipp - Protocol: tcp
-```
+Default: 10
 
 ## Features
 
 - Uses the `/etc/services` file to map port numbers to their corresponding services.
 - Modularized code using `functions.h` and `functions.c`.
 
-## Usage
+
+
+## 🚀 Usage
 
 **1. Compile using `gcc`:**
 
 ```bash
-gcc main.c functions.c -o main
+gcc main.c functions.c -o main -lpthread
 ```
 
-**2. Run the program:**
+**2. Run the programm:**
 
 ```bash
 ./main 127.0.0.1
 ```
 
-## Warning
+
+## ⚠️ Warning
 
 - Developed for educational purposes.
 - Do not use against systems without proper authorization.
 - The script may produce false positives when identifying the services running on open ports.
 - `Port Closed` only means that a TCP connection could not be established with the port. The port may simply be filtered.
-- Connection attempts do not currently have a timeout mechanism.
 
 ## Author
 
