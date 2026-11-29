@@ -26,6 +26,8 @@ The IP address is mandatory for the scanner. It specifies the target to be scann
 
 When only this argument is provided, the `Port Scanner` performs a full scan across ports 0 to 65535, displaying open ports, their associated services, and protocols.
 
+If no valid IP is specified, the IP will be 0.0.0.0, causing the script to scan your own machine.
+
 
 ### Advanced Options
 
