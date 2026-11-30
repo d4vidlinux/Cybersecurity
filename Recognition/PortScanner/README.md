@@ -13,11 +13,14 @@ Displays only the help screen, providing instructions on how to properly use the
 Usage: ./main <IP> [options]
 
 Basic options:
+
 -h      help screen
 -p      specifies a port to scan
 -s      configure a start port. (Default: 0)
 -l      configue a limit port. (Default: 65535)
 -t      Set the number of concurrent threads. (Default: 10)
+-T      Set timeout in seconds. (Default: 5)
+
 ``` 
 
 ### IP (Required)
@@ -25,8 +28,6 @@ Basic options:
 The IP address is mandatory for the scanner. It specifies the target to be scanned.
 
 When only this argument is provided, the `Port Scanner` performs a full scan across ports 0 to 65535, displaying open ports, their associated services, and protocols.
-
-If no valid IP is specified, the IP will be 0.0.0.0, causing the script to scan your own machine.
 
 
 ### Advanced Options
@@ -38,11 +39,14 @@ If no valid IP is specified, the IP will be 0.0.0.0, causing the script to scan 
     ## Limit Port | Default : 65535
     ./main 127.0.0.1 -l 20000
 
-    ## Start Port
+    ## Start Port | Default: 0
     ./main 127.0.0.1 -s 1000
 
     ## Specified Port
     ./main 127.0.0.1 -p 631
+
+    ## Set Timeout in sec | Default: 5 
+    ./main 127.0.0.1 -T 10
 ``` 
 
 ### PORT
@@ -80,6 +84,15 @@ Using too many threads may overload your machine, lead to false positives, and r
 
 Default: 10
 
+### Timeout
+
+Sets the maximum time (in seconds) to wait for a response from a port before classifying it as filtered using non-blocking sockets and select().
+
+Warning:
+Setting a timeout that is too short may cause false negatives on slow or congested networks, while a very high value will significantly slow down the scan.
+
+Default: 5
+
 ## Features
 
 - Uses the `/etc/services` file to map port numbers to their corresponding services.
@@ -107,7 +120,6 @@ gcc main.c functions.c -o main -lpthread
 - Developed for educational purposes.
 - Do not use against systems without proper authorization.
 - The script may produce false positives when identifying the services running on open ports.
-- `Port Closed` only means that a TCP connection could not be established with the port. The port may simply be filtered.
 
 ## Author
 
