@@ -1,0 +1,3 @@
+[submodule "Recognition/PortScanner"]
+	path = Recognition/PortScanner
+	url = https://github.com/d4vidlinux/PortScanner.git
