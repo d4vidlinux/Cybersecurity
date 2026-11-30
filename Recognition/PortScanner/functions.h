@@ -4,7 +4,7 @@
 
 void *ThreadFunc(void *arg);
 void print_help(void);
-bool Connection(char *ip, int port);
+int Connection(char *ip, int port);
 void PortScan(int argc, char **argv, char *ip);
 
 
